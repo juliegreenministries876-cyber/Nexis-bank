@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexis Bank — All-Digital U.S. Banking | Raymond John</title>
+  <style>
+    :root {
+      --navy: #071a35;
+      --navy-mid: #0e2952;
+      --navy-soft: #eef3f9;
+      --gold: #c8a85b;
+      --gold-bright: #ddb967;
+      --gold-tint: #f8f2e2;
+      --silver: #cbd5e1;
+      --silver-tint: #f1f5f9;
+      --white: #ffffff;
+      --bg: #f4f6f9;
+      --text: #0f172a;
+      --muted: #556275;
+      --border: #dce3ec;
+      --success: #0f766e;
+      --success-bg: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warning: #92400e;
+      --warning-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 12px 28px rgba(7, 26, 53, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ==================== LOGIN VIEW ==================== */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(200, 168, 91, 0.16), transparent 40%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 65%, #13366b 100%);
+    }
+
+    #loginScreen.hidden {
+      display: none;
+    }
+
+    .login-shell {
+      width: 100%;
+      max-width: 1020px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(3, 12, 26, 0.35);
+      border: 1px solid rgba(203, 213, 225, 0.45);
+    }
+
+    .login-heritage {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      padding: 38px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 3px solid var(--gold);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(200, 168, 91, 0.35);
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .heritage-copy h2 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin: 24px 0 12px;
+      color: var(--white);
+    }
+
+    .heritage-copy p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 12px;
+    }
+
+    .heritage-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .heritage-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(200, 168, 91, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--silver-tint);
+    }
+
+    .heritage-pill strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.86rem;
+    }
+
+    .login-form-pane {
+      padding: 36px 32px;
+      background: var(--white);
+    }
+
+    .login-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .login-tab-btn {
+      border: none;
+      background: var(--silver-tint);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-right: 68px;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ==================== APP SHELL ==================== */
+    #bankingApp {
+      display: none;
+      min-height: 100vh;
+    }
+
+    #bankingApp.active {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 268px;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(200, 168, 91, 0.25);
+    }
+
+    .sidebar-owner {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(203, 213, 225, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 14px 0 18px;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: var(--gold-tint);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 10px 13px;
+      border-radius: 9px;
+      text-align: left;
+      font-size: 0.89rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .sidebar-footer {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.72);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+      margin-top: 18px;
+    }
+
+    .main-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title h1 {
+      font-size: 1.28rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .topbar-title p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-gold {
+      background: var(--gold-tint);
+      color: var(--navy);
+      border: 1px solid rgba(200, 168, 91, 0.55);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .chip-silver {
+      background: var(--silver-tint);
+      color: var(--navy);
+      border: 1px solid var(--silver);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .workspace {
+      padding: 24px 26px 46px;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    /* ==================== CARDS & LAYOUT ==================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-navy {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      border: 1px solid rgba(200, 168, 91, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .card-navy .card-title {
+      color: var(--white);
+    }
+
+    .card-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .card-navy .card-sub {
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .balance-display {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 8px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* ==================== FORMS & BUTTONS ==================== */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--silver);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--white);
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(7, 26, 53, 0.09);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-mid);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(0.97);
+    }
+
+    .btn-silver {
+      background: var(--silver-tint);
+      color: var(--navy);
+      border: 1px solid var(--silver);
+    }
+
+    .btn-silver:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+
+    .notice {
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      margin-bottom: 13px;
+      display: none;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .notice-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .notice-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .notice-info {
+      background: var(--gold-tint);
+      color: var(--navy);
+      border: 1px solid rgba(200, 168, 91, 0.45);
+    }
+
+    /* ==================== TABLES & BADGES ==================== */
+    .table-box {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--silver-tint);
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .pos {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .neg {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--silver);
+      background: var(--white);
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* ==================== RECEIPT CARD ==================== */
+    #receiptBox {
+      display: none;
+      margin-top: 18px;
+      border: 2px solid var(--gold);
+      background: #fffefa;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    #receiptBox.show {
+      display: block;
+    }
+
+    .receipt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eadbb7;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #efe4c8;
+      font-size: 0.87rem;
+    }
+
+    .receipt-line:last-child {
+      border-bottom: none;
+    }
+
+    .local-record-note {
+      margin-top: 12px;
+      padding: 9px 12px;
+      background: var(--silver-tint);
+      border-left: 3px solid var(--navy);
+      border-radius: 6px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* ==================== SUPPORT THREADS ==================== */
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ticket-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      background: #fafbfd;
+    }
+
+    .msg-bubble {
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    .msg-customer {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-left: 3px solid var(--navy);
+    }
+
+    .msg-agent {
+      background: var(--gold-tint);
+      color: var(--text);
+      border-left: 3px solid var(--gold);
+    }
+
+    /* ==================== LOADING & CONFIRMATION MODALS ==================== */
+    #processingOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 26, 53, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 950;
+      color: var(--white);
+      text-align: center;
+      padding: 24px;
+    }
+
+    #processingOverlay.show {
+      display: flex;
+    }
+
+    .ring-loader {
+      width: 56px;
+      height: 56px;
+      border: 4px solid rgba(255, 255, 255, 0.22);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spinAnim 0.85s linear infinite;
+    }
+
+    @keyframes spinAnim {
+      to { transform: rotate(360deg); }
+    }
+
+    #confirmationModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 26, 53, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+      padding: 20px;
+    }
+
+    #confirmationModal.show {
+      display: flex;
+    }
+
+    .confirm-box {
+      background: var(--white);
+      border-radius: 18px;
+      max-width: 470px;
+      width: 100%;
+      padding: 26px 24px;
+      box-shadow: 0 25px 60px rgba(7, 26, 53, 0.3);
+      text-align: center;
+      border-top: 4px solid var(--gold);
+    }
+
+    .confirm-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 1.65rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      border: 2px solid #99f6e4;
+    }
+
+    .confirm-details {
+      background: var(--silver-tint);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      margin: 14px 0 18px;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .confirm-details div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .confirm-details div:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 920px) {
+      .login-shell {
+        grid-template-columns: 1fr;
+      }
+      .login-heritage {
+        border-right: none;
+        border-bottom: 3px solid var(--gold);
+        padding: 26px 22px;
+      }
+      #bankingApp.active {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        padding: 16px;
+      }
+      .nav-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-item {
+        width: auto;
+        white-space: nowrap;
+      }
+      .grid-2, .grid-3, .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== LOGIN & ACCOUNT ACCESS ==================== -->
+  <section id="loginScreen">
+    <div class="login-shell">
+      <div class="login-heritage">
+        <div>
+          <div class="brand-row">
+            <div class="brand-emblem">NX</div>
+            <div>
+              <div class="brand-name">Nexis Bank</div>
+              <div class="brand-tagline">All-Digital U.S. Banking</div>
+            </div>
+          </div>
+
+          <div class="heritage-copy">
+            <h2>Modern Digital Banking Rooted in Heritage</h2>
+            <p>
+              Nexis Bank operates as an all-digital U.S. banking service with institutional roots tracing back to 1919 and the GMAC and Ally Financial banking heritage—combining century-long financial discipline with a streamlined digital experience.
+            </p>
+            <p>
+              Sign in to manage personal accounts for <strong>Raymond John</strong>, authorize local and international transfers, request loans, and connect with our support team.
+            </p>
+          </div>
+
+          <div class="heritage-highlights">
+            <div class="heritage-pill">
+              <strong>Est. 1919 Heritage</strong>
+              GMAC &amp; Ally Financial lineage
+            </div>
+            <div class="heritage-pill">
+              <strong>All-Digital U.S.</strong>
+              24/7 online account control
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size: 0.76rem; color: rgba(255,255,255,0.68); margin-top: 22px;">
+          Support Desk: <span style="color: var(--gold);">Supportteamnexis@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="login-form-pane">
+        <div class="login-tabs">
+          <button type="button" class="login-tab-btn active" id="tabSignInBtn" onclick="switchAuthMode('signin')">Sign In</button>
+          <button type="button" class="login-tab-btn" id="tabCreateBtn" onclick="switchAuthMode('create')">Create Local Profile</button>
+          <button type="button" class="login-tab-btn" id="tabForgotBtn" onclick="switchAuthMode('forgot')">Forgot Password</button>
+        </div>
+
+        <div id="authNotice" class="notice"></div>
+
+        <!-- Sign In Form -->
+        <form id="signInForm">
+          <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" value="raymond.john" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" value="Nexis2026!" required />
+              <button type="button" class="toggle-pass-btn" id="toggleLoginPass" onclick="togglePasswordVisibility('loginPassword', 'toggleLoginPass')">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Sign In to Nexis Bank</button>
+        </form>
+
+        <!-- Create Profile Option -->
+        <form id="createProfileForm" style="display: none;">
+          <div class="form-group">
+            <label for="newProfileName">Full Name</label>
+            <input type="text" id="newProfileName" value="Raymond John" required />
+          </div>
+          <div class="form-group">
+            <label for="newProfileUser">Username</label>
+            <input type="text" id="newProfileUser" placeholder="e.g., raymond.john" required />
+          </div>
+          <div class="form-group">
+            <label for="newProfilePass">Create Password</label>
+            <input type="password" id="newProfilePass" placeholder="Minimum 6 characters" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%;">Save &amp; Enter Dashboard</button>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="forgotPasswordForm" style="display: none;">
+          <div class="form-group">
+            <label for="resetUserInput">Account Username or Email</label>
+            <input type="text" id="resetUserInput" placeholder="raymond.john or Supportteamnexis@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="resetNewPass">New Password</label>
+            <input type="password" id="resetNewPass" placeholder="Enter new password" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Reset Password</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BANKING APPLICATION ==================== -->
+  <div id="bankingApp">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row">
+          <div class="brand-emblem">NX</div>
+          <div>
+            <div class="brand-name">Nexis Bank</div>
+            <div class="brand-tagline">U.S. Digital Banking</div>
+          </div>
+        </div>
+
+        <div class="sidebar-owner">
+          <div class="avatar-circle" id="sidebarAvatar"></div>
+          <div style="min-width: 0;">
+            <div style="font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="sidebarOwnerName">Raymond John</div>
+            <div style="font-size: 0.73rem; color: var(--gold);">Personal Account • Active</div>
+          </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Banking Sections">
+          <button type="button" class="nav-item active" data-section="dashboard">Dashboard</button>
+          <button type="button" class="nav-item" data-section="manage">Balance &amp; Funds</button>
+          <button type="button" class="nav-item" data-section="local-transfer">Local Transfer</button>
+          <button type="button" class="nav-item" data-section="intl-transfer">International Wire</button>
+          <button type="button" class="nav-item" data-section="receive">Receive Money</button>
+          <button type="button" class="nav-item" data-section="loans">Loan Requests</button>
+          <button type="button" class="nav-item" data-section="activity">Activity &amp; Receipts</button>
+          <button type="button" class="nav-item" data-section="profile">Profile &amp; PIN</button>
+          <button type="button" class="nav-item" data-section="support">Customer Support</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>Est. 1919 • GMAC &amp; Ally Financial roots</div>
+        <div style="margin-top: 4px; color: var(--gold);">Supportteamnexis@gmail.com</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="topbarTitle">Banking Dashboard</h1>
+          <p id="topbarSubtitle">All-digital U.S. banking • Raymond John</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="chip-gold">Wire PIN: Active</span>
+          <span class="chip-silver" id="topbarAcctBadge">Acct •••• 7492</span>
+          <button type="button" class="btn btn-silver btn-sm" onclick="logoutToLogin()">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- 1. MAIN DASHBOARD -->
+        <section id="sec-dashboard" class="section-view active">
+          <div class="grid-2">
+            <div class="card card-navy">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Primary U.S. Checking Balance</div>
+                  <div class="card-sub">Nexis Digital Checking • Routing 021000021</div>
+                </div>
+                <span class="chip-gold">USD</span>
+              </div>
+              <div class="balance-display" id="dashMainBalance">$48,750.00</div>
+              <div style="font-size: 0.84rem; color: rgba(255,255,255,0.82);">
+                Account Holder: <strong id="dashHolderName">Raymond John</strong> • Account: <strong id="dashAcctNum">NX-8841-7492</strong>
+              </div>
+
+              <div class="quick-actions">
+                <button type="button" class="btn btn-gold btn-sm" onclick="openSection('local-transfer')">Local Transfer</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="openSection('intl-transfer')">International Wire</button>
+                <button type="button" class="btn btn-silver btn-sm" onclick="openSection('manage')">Add / Withdraw</button>
+                <button type="button" class="btn btn-silver btn-sm" onclick="openSection('receive')">Receive Money</button>
+                <button type="button" class="btn btn-silver btn-sm" onclick="openSection('loans')">Request Loan</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <div class="avatar-circle" style="width: 60px; height: 60px;" id="dashAvatar"></div>
+                  <div>
+                    <div class="card-title" id="dashProfileTitle">Raymond John</div>
+                    <div class="card-sub">All-Digital U.S. Banking Client</div>
+                    <div style="font-size: 0.78rem; color: var(--muted); margin-top: 3px;">
+                      Reserve Vault: <strong style="color: var(--navy);" id="dashReserveBalance">$22,000.00</strong>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-silver btn-sm" onclick="openSection('profile')">Profile</button>
+              </div>
+              <p style="font-size: 0.83rem; color: var(--muted);">
+                Nexis Bank continues an all-digital U.S. banking tradition with roots going back to 1919 and the GMAC and Ally Financial background.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Account Activity</div>
+                <div class="card-sub">Latest recorded entries across your Nexis Bank account</div>
+              </div>
+              <button type="button" class="btn btn-silver btn-sm" onclick="openSection('activity')">Full Activity &amp; Receipts</button>
+            </div>
+            <div class="table-box">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date / Time</th>
+                    <th>Reference</th>
+                    <th>Counterparty / Description</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRecentTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. BALANCE & MONEY MANAGEMENT -->
+        <section id="sec-manage" class="section-view">
+          <div class="grid-3">
+            <!-- Add Money -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Add Money</div>
+                  <div class="card-sub">Deposit funds into account</div>
+                </div>
+              </div>
+              <div id="addMoneyNotice" class="notice"></div>
+              <form id="addMoneyForm">
+                <div class="form-group">
+                  <label for="addTargetAcct">Target Account</label>
+                  <select id="addTargetAcct">
+                    <option value="checking">Primary Checking (•••• 7492)</option>
+                    <option value="reserve">Reserve Account (•••• 3190)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="addAmount">Amount (USD)</label>
+                  <input type="number" id="addAmount" step="0.01" min="0.01" placeholder="500.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="addSource">Source / Note</label>
+                  <input type="text" id="addSource" placeholder="e.g., Direct Deposit or Funding" />
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%;">Add Money</button>
+              </form>
+            </div>
+
+            <!-- Withdraw Money -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Withdraw Money</div>
+                  <div class="card-sub">Withdraw funds from account</div>
+                </div>
+              </div>
+              <div id="withdrawNotice" class="notice"></div>
+              <form id="withdrawForm">
+                <div class="form-group">
+                  <label for="withdrawSourceAcct">Source Account</label>
+                  <select id="withdrawSourceAcct">
+                    <option value="checking">Primary Checking (•••• 7492)</option>
+                    <option value="reserve">Reserve Account (•••• 3190)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="withdrawAmount">Amount (USD)</label>
+                  <input type="number" id="withdrawAmount" step="0.01" min="0.01" placeholder="250.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="withdrawNote">Description</label>
+                  <input type="text" id="withdrawNote" placeholder="e.g., Cash withdrawal" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Withdraw Money</button>
+              </form>
+            </div>
+
+            <!-- Manual Balance Adjustment -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Set / Adjust Balance</div>
+                  <div class="card-sub">Configure exact balance for testing</div>
+                </div>
+              </div>
+              <div id="adjustNotice" class="notice"></div>
+              <form id="adjustBalanceForm">
+                <div class="form-group">
+                  <label for="adjustAcct">Account</label>
+                  <select id="adjustAcct">
+                    <option value="checking">Primary Checking (•••• 7492)</option>
+                    <option value="reserve">Reserve Account (•••• 3190)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="adjustExactVal">New Balance (USD)</label>
+                  <input type="number" id="adjustExactVal" step="0.01" min="0" placeholder="50000.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="adjustReason">Adjustment Note</label>
+                  <input type="text" id="adjustReason" placeholder="Balance configuration" />
+                </div>
+                <button type="submit" class="btn btn-silver" style="width: 100%;">Update Balance</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Quick Transfer Shortcut</div>
+                <div class="card-sub">Send funds directly to a local or international recipient</div>
+              </div>
+              <div class="quick-actions" style="margin-top: 0;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openSection('local-transfer')">Open Local Transfer</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="openSection('intl-transfer')">Open International Wire</button>
+              </div>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--muted);">
+              Current Primary Checking: <strong style="color: var(--navy);" id="mgmtCheckingVal">$48,750.00</strong> • Current Reserve: <strong style="color: var(--navy);" id="mgmtReserveVal">$22,000.00</strong>
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. LOCAL TRANSFER -->
+        <section id="sec-local-transfer" class="section-view">
+          <div class="card" style="max-width: 720px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Local Money Transfer</div>
+                <div class="card-sub">Domestic U.S. transfer with loading confirmation and receipt option</div>
+              </div>
+            </div>
+
+            <div id="localNotice" class="notice"></div>
+
+            <form id="localTransferForm">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="localRecipientName">Recipient's Name</label>
+                  <input type="text" id="localRecipientName" placeholder="e.g., Hannah Brooks" required />
+                </div>
+                <div class="form-group">
+                  <label for="localRecipientAcct">Recipient's Account Details</label>
+                  <input type="text" id="localRecipientAcct" placeholder="Account / Routing or Acct No." required />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="localAmount">Amount (USD)</label>
+                  <input type="number" id="localAmount" step="0.01" min="0.01" placeholder="320.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="localFromAcct">From Account</label>
+                  <select id="localFromAcct">
+                    <option value="checking">Primary Checking (•••• 7492)</option>
+                    <option value="reserve">Reserve Account (•••• 3190)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="localDesc">Description or Transfer Reference</label>
+                <input type="text" id="localDesc" placeholder="e.g., Consulting invoice #104" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary">Submit Local Transfer</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. INTERNATIONAL MONEY TRANSFER (COUNTRY DROPDOWN + 4-DIGIT PIN) -->
+        <section id="sec-intl-transfer" class="section-view">
+          <div class="card" style="max-width: 780px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">International Wire Transfer</div>
+                <div class="card-sub">Select destination country and authorize with your 4-digit PIN</div>
+              </div>
+              <span class="chip-gold">4-Digit PIN Required</span>
+            </div>
+
+            <div id="intlNotice" class="notice"></div>
+
+            <form id="intlTransferForm">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="intlRecipientName">Recipient's Full Name</label>
+                  <input type="text" id="intlRecipientName" placeholder="e.g., Henrik Lindholm" required />
+                </div>
+                <div class="form-group">
+                  <label for="intlCountry">Recipient's Country</label>
+                  <select id="intlCountry" required></select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="intlBankName">Recipient's Bank Name</label>
+                  <input type="text" id="intlBankName" placeholder="e.g., Nordea Bank Abp" required />
+                </div>
+                <div class="form-group">
+                  <label for="intlAccountIban">Recipient's Account Number or IBAN</label>
+                  <input type="text" id="intlAccountIban" placeholder="e.g., GB29NWBK60161331926819" required />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="intlSwift">SWIFT / BIC Information</label>
+                  <input type="text" id="intlSwift" placeholder="e.g., NDEASESS" required />
+                </div>
+                <div class="form-group">
+                  <label for="intlCurrency">Currency</label>
+                  <select id="intlCurrency">
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="CAD">CAD — Canadian Dollar</option>
+                    <option value="AUD">AUD — Australian Dollar</option>
+                    <option value="JPY">JPY — Japanese Yen</option>
+                    <option value="CHF">CHF — Swiss Franc</option>
+                    <option value="NGN">NGN — Nigerian Naira</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="intlAmount">Transfer Amount (USD Equivalent)</label>
+                  <input type="number" id="intlAmount" step="0.01" min="0.01" placeholder="1450.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="intlPin">4-Digit Secret PIN</label>
+                  <input
+                    type="password"
+                    id="intlPin"
+                    inputmode="numeric"
+                    maxlength="4"
+                    pattern="\d{4}"
+                    placeholder="Enter 4-digit PIN"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="intlDesc">Transfer Description / Reference</label>
+                <input type="text" id="intlDesc" placeholder="e.g., Overseas supplier settlement" required />
+              </div>
+
+              <button type="submit" class="btn btn-gold">Verify PIN &amp; Send International Transfer</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 5. RECEIVE MONEY -->
+        <section id="sec-receive" class="section-view">
+          <div class="card" style="max-width: 740px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Receive Money</div>
+                <div class="card-sub">Record incoming funds with sender country selection and transaction record</div>
+              </div>
+            </div>
+
+            <div id="receiveNotice" class="notice"></div>
+
+            <form id="receiveMoneyForm">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="recvSenderName">Sender's Name</label>
+                  <input type="text" id="recvSenderName" placeholder="e.g., Claire Beaumont" required />
+                </div>
+                <div class="form-group">
+                  <label for="recvSenderCountry">Sender's Country</label>
+                  <select id="recvSenderCountry" required></select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="recvAmount">Amount (USD Credited)</label>
+                  <input type="number" id="recvAmount" step="0.01" min="0.01" placeholder="950.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="recvCurrency">Currency</label>
+                  <select id="recvCurrency">
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="CAD">CAD — Canadian Dollar</option>
+                    <option value="AUD">AUD — Australian Dollar</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="recvPaymentInfo">Payment Information / Reference</label>
+                <input type="text" id="recvPaymentInfo" placeholder="e.g., Wire / ACH settlement reference or remittance details" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary">Record Received Money</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 6. LOAN REQUEST SECTION -->
+        <section id="sec-loans" class="section-view">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Loan Request Application</div>
+                  <div class="card-sub">Submit a personal or business loan request</div>
+                </div>
+              </div>
+
+              <div id="loanNotice" class="notice"></div>
+
+              <form id="loanRequestForm">
+                <div class="form-group">
+                  <label for="loanApplicantName">Applicant Name</label>
+                  <input type="text" id="loanApplicantName" value="Raymond John" required />
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="loanEmail">Contact Email</label>
+                    <input type="email" id="loanEmail" value="raymond.john@nexisbank.example" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="loanAmount">Requested Amount (USD)</label>
+                    <input type="number" id="loanAmount" step="100" min="500" placeholder="15000" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="loanPurpose">Loan Purpose</label>
+                  <select id="loanPurpose">
+                    <option value="Home Renovation & Improvement">Home Renovation &amp; Improvement</option>
+                    <option value="Working Capital & Expansion">Working Capital &amp; Expansion</option>
+                    <option value="Debt Consolidation">Debt Consolidation</option>
+                    <option value="Personal Financing">Personal Financing</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="loanNotes">Additional Details</label>
+                  <textarea id="loanNotes" placeholder="Preferred repayment term or supporting notes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold">Submit Loan Request</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Submitted Loan Requests</div>
+                  <div class="card-sub">Current request confirmations &amp; statuses</div>
+                </div>
+              </div>
+              <div id="loanRequestsList" class="ticket-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. TRANSACTION HISTORY & ACCOUNT ACTIVITY -->
+        <section id="sec-activity" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Account Activity &amp; Transaction History</div>
+                <div class="card-sub">Filter transactions and open receipts for any record</div>
+              </div>
+            </div>
+
+            <div class="filter-bar" id="activityFilters">
+              <button type="button" class="filter-btn active" data-filter="ALL">All</button>
+              <button type="button" class="filter-btn" data-filter="Deposit">Deposits</button>
+              <button type="button" class="filter-btn" data-filter="Withdrawal">Withdrawals</button>
+              <button type="button" class="filter-btn" data-filter="Local Transfer">Local Transfers</button>
+              <button type="button" class="filter-btn" data-filter="International Transfer">International Transfers</button>
+              <button type="button" class="filter-btn" data-filter="Receive Money">Receive Money</button>
+              <button type="button" class="filter-btn" data-filter="Balance Adjustment">Adjustments</button>
+            </div>
+
+            <div class="table-box">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Date &amp; Time</th>
+                    <th>Counterparty / Description</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="allActivityTbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Transaction Receipt Panel -->
+            <div id="receiptBox">
+              <div class="receipt-head">
+                <div>
+                  <div class="brand-name" style="color: var(--navy);">Nexis Bank — Transaction Receipt</div>
+                  <div style="font-size: 0.78rem; color: var(--muted);">All-Digital U.S. Banking Service • Est. 1919 Heritage</div>
+                </div>
+                <button type="button" class="btn btn-silver btn-sm" onclick="hideReceipt()">Close Receipt</button>
+              </div>
+              <div id="receiptBody"></div>
+              <div class="local-record-note">
+                <strong>Record Notice:</strong> This receipt is generated as a local website preview record for testing and demonstration purposes and is not proof that actual funds were settled across banking networks.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. CUSTOMER PROFILE & 4-DIGIT PIN SECURITY -->
+        <section id="sec-profile" class="section-view">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Customer Profile — Raymond John</div>
+                  <div class="card-sub">Personal details &amp; profile photograph</div>
+                </div>
+              </div>
+
+              <div id="profileNotice" class="notice"></div>
+
+              <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                <div class="avatar-circle" style="width: 76px; height: 76px;" id="profilePageAvatar"></div>
+                <div>
+                  <div style="font-size: 1.05rem; font-weight: 800; color: var(--navy);" id="displayProfileName">Raymond John</div>
+                  <div style="font-size: 0.82rem; color: var(--muted);">Account: NX-8841-7492 • U.S. Digital Client</div>
+                  <div style="margin-top: 8px;">
+                    <label for="photoUploadInput" class="btn btn-silver btn-sm" style="cursor: pointer; margin-bottom: 0;">Upload / Change Photo</label>
+                    <input type="file" id="photoUploadInput" accept="image/*" style="display: none;" />
+                  </div>
+                </div>
+              </div>
+
+              <form id="profileDetailsForm">
+                <div class="form-group">
+                  <label for="profFullName">Full Name</label>
+                  <input type="text" id="profFullName" value="Raymond John" required />
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">Email Address</label>
+                  <input type="email" id="profEmail" value="raymond.john@nexisbank.example" required />
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Phone Number</label>
+                  <input type="text" id="profPhone" value="+1 (555) 239-8410" required />
+                </div>
+                <div class="form-group">
+                  <label for="profAddress">Address</label>
+                  <input type="text" id="profAddress" value="400 Digital Plaza, Suite 900, Wilmington, DE" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Save Profile Details</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">4-Digit Secret Transaction PIN</div>
+                  <div class="card-sub">Establish or change your PIN for international transfers</div>
+                </div>
+              </div>
+
+              <div id="pinManageNotice" class="notice"></div>
+
+              <form id="pinManageForm">
+                <div class="form-group">
+                  <label for="currentPinVerify">Current 4-Digit PIN (Default: 5577)</label>
+                  <input type="password" id="currentPinVerify" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="5577" required />
+                </div>
+                <div class="form-group">
+                  <label for="newSecretPin">New 4-Digit PIN</label>
+                  <input type="password" id="newSecretPin" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="Enter 4 digits" required />
+                </div>
+                <div class="form-group">
+                  <label for="confirmSecretPin">Confirm New 4-Digit PIN</label>
+                  <input type="password" id="confirmSecretPin" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="Re-enter 4 digits" required />
+                </div>
+                <div class="quick-actions">
+                  <button type="submit" class="btn btn-gold">Update 4-Digit PIN</button>
+                  <button type="button" class="btn btn-silver" onclick="restoreDefaultPin()">Reset PIN to 5577</button>
+                </div>
+              </form>
+              <p style="font-size: 0.78rem; color: var(--muted); margin-top: 12px;">
+                Browser-based PIN verification is used in this local website preview.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. CUSTOMER SUPPORT & SUPPORTING TEAM -->
+        <section id="sec-support" class="section-view">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Message Nexis Supporting Team</div>
+                  <div class="card-sub">Supports categories, saved thread history, and email delivery</div>
+                </div>
+              </div>
+
+              <div id="supportNotice" class="notice"></div>
+
+              <form id="supportTicketForm">
+                <div class="form-group">
+                  <label for="supportCategory">Support Category</label>
+                  <select id="supportCategory">
+                    <option value="Account enquiries">Account enquiries</option>
+                    <option value="Transfers">Transfers</option>
+                    <option value="Card issues">Card issues</option>
+                    <option value="General enquiries">General enquiries</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="supportSubject">Subject</label>
+                  <input type="text" id="supportSubject" placeholder="Brief summary of your inquiry" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="supportMsgBody">Message</label>
+                  <textarea id="supportMsgBody" placeholder="Write your message to the Nexis Bank supporting team..." required></textarea>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" id="forwardEmailCheckbox" checked style="width: auto;" />
+                  <label for="forwardEmailCheckbox" style="margin-bottom: 0; font-weight: 500;">
+                    Also dispatch copy via FormSubmit to <strong>Supportteamnexis@gmail.com</strong>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send Message</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Saved Conversation History</div>
+                  <div class="card-sub">View and reply to support conversations</div>
+                </div>
+              </div>
+
+              <div id="supportThreadsList" class="ticket-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 4: LOADING SCREEN ==================== -->
+  <div id="processingOverlay" role="status" aria-live="polite">
+    <div style="max-width: 380px; width: 100%;">
+      <div class="ring-loader"></div>
+      <h2 style="font-size: 1.25rem; margin-bottom: 6px; color: var(--white);">Processing Transaction</h2>
+      <p id="processingLabel" style="font-size: 0.88rem; color: rgba(255,255,255,0.84);">
+        Validating details and recording your Nexis Bank transfer...
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 5 & 6: TRANSACTION CONFIRMATION -> RECEIPT ==================== -->
+  <div id="confirmationModal" role="dialog" aria-modal="true" aria-labelledby="confirmHeading">
+    <div class="confirm-box">
+      <div class="confirm-icon">✓</div>
+      <span class="tag" style="background: var(--success-bg); color: var(--success);">Transaction Confirmed</span>
+      <h2 id="confirmHeading" style="font-size: 1.32rem; color: var(--navy); margin-top: 8px;">Transfer Completed</h2>
+      <div id="confirmAmountDisplay" style="font-size: 1.7rem; font-weight: 800; color: var(--navy); margin: 8px 0 4px;">$0.00</div>
+      <p id="confirmSummaryText" style="font-size: 0.84rem; color: var(--muted);"></p>
+
+      <div class="confirm-details" id="confirmDetailsBox"></div>
+
+      <div class="quick-actions" style="justify-content: center;">
+        <button type="button" class="btn btn-gold" id="openReceiptFromConfirmBtn">View Transaction Receipt</button>
+        <button type="button" class="btn btn-silver" id="closeConfirmBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPPORT_INBOX = "Supportteamnexis@gmail.com";
+    const STORAGE_KEY = "nexis_bank_raymond_john_v1";
+
+    const COUNTRIES = [
+      "United States", "United Kingdom", "Canada", "Germany", "France", "Australia",
+      "Japan", "Switzerland", "Netherlands", "Sweden", "Norway", "Denmark", "Ireland",
+      "Spain", "Italy", "Portugal", "Belgium", "Austria", "Finland", "New Zealand",
+      "Singapore", "United Arab Emirates", "Saudi Arabia", "Qatar", "India", "Brazil",
+      "Mexico", "Argentina", "Chile", "Colombia", "South Africa", "Nigeria", "Kenya",
+      "Ghana", "Egypt", "Morocco", "South Korea", "Hong Kong", "Malaysia", "Thailand"
+    ];
+
+    const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="#071a35"/>
+        <circle cx="60" cy="44" r="22" fill="#c8a85b"/>
+        <path d="M22 108 C24 82, 40 72, 60 72 C80 72, 96 82, 98 108 Z" fill="#c8a85b"/>
+        <text x="60" y="115" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="11" font-weight="bold">RJ</text>
+      </svg>
+    `);
+
+    const defaultState = {
+      credentials: {
+        username: "raymond.john",
+        password: "Nexis2026!"
+      },
+      profile: {
+        name: "Raymond John",
+        email: "raymond.john@nexisbank.example",
+        phone: "+1 (555) 239-8410",
+        address: "400 Digital Plaza, Suite 900, Wilmington, DE",
+        accountNumber: "NX-8841-7492",
+        avatar: DEFAULT_AVATAR_SVG
+      },
+      pin: "5577",
+      balances: {
+        checking: 48750.00,
+        reserve: 22000.00
+      },
+      transactions: [
+        {
+          id: "NX-781920",
+          date: "2026-11-28",
+          time: "10:14 AM",
+          type: "Deposit",
+          counterparty: "Direct Deposit — Nexis Payroll",
+          sender: "Nexis Payroll Clearing",
+          recipient: "Raymond John (NX-8841-7492)",
+          country: "United States",
+          bankName: "Nexis Bank",
+          accountOrIban: "NX-8841-7492",
+          swift: "NXUSUS33",
+          currency: "USD",
+          amount: 3450.00,
+          direction: "in",
+          status: "Completed",
+          description: "Monthly digital salary credit"
+        },
+        {
+          id: "NX-781504",
+          date: "2026-11-24",
+          time: "03:42 PM",
+          type: "Local Transfer",
+          counterparty: "Meridian Property Management",
+          sender: "Raymond John (NX-8841-7492)",
+          recipient: "Meridian Property Management",
+          country: "United States",
+          bankName: "First Digital Clearing",
+          accountOrIban: "021000021-559104",
+          swift: "N/A",
+          currency: "USD",
+          amount: 1650.00,
+          direction: "out",
+          status: "Completed",
+          description: "Office suite monthly payment"
+        },
+        {
+          id: "NX-780911",
+          date: "2026-11-19",
+          time: "01:05 PM",
+          type: "International Transfer",
+          counterparty: "Helvetia Trade Partners AG",
+          sender: "Raymond John (NX-8841-7492)",
+          recipient: "Helvetia Trade Partners AG",
+          country: "Switzerland",
+          bankName: "UBS Switzerland AG",
+          accountOrIban: "CH9300762011623852957",
+          swift: "UBSWCHZH80A",
+          currency: "CHF",
+          amount: 2200.00,
+          direction: "out",
+          status: "Completed",
+          description: "International advisory wire"
+        }
+      ],
+      loans: [
+        {
+          id: "LN-4012",
+          date: "2026-11-15",
+          applicant: "Raymond John",
+          email: "raymond.john@nexisbank.example",
+          amount: 12000.00,
+          purpose: "Home Renovation & Improvement",
+          notes: "24-month fixed schedule",
+          status: "Under Review"
+        }
+      ],
+      supportThreads: [
+        {
+          id: "SUP-1024",
+          category: "Transfers",
+          subject: "International wire PIN confirmation",
+          createdAt: "2026-11-27 09:20 AM",
+          messages: [
+            {
+              sender: "Raymond John",
+              role: "customer",
+              time: "2026-11-27 09:20 AM",
+              text: "Hello Nexis support team, I want to verify how my 4-digit PIN works on international transfers."
+            },
+            {
+              sender: "Nexis Support Team",
+              role: "agent",
+              time: "2026-11-27 09:25 AM",
+              text: "Your 4-digit PIN is required before submitting international transfers and can be updated anytime in Profile & PIN."
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+    let activeActivityFilter = "ALL";
+    let pendingReceiptTxId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          credentials: { ...defaultState.credentials, ...(parsed.credentials || {}) },
+          profile: { ...defaultState.profile, ...(parsed.profile || {}) },
+          balances: { ...defaultState.balances, ...(parsed.balances || {}) }
+        };
+      } catch (_) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function fmtUSD(num) {
+      return Number(num || 0).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showNotice(id, msg, type = "ok") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `notice show notice-${type === "err" ? "err" : type === "info" ? "info" : "ok"}`;
+    }
+
+    function hideNotice(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = "";
+      el.className = "notice";
+    }
+
+    /* ==================== AUTHENTICATION ==================== */
+    function switchAuthMode(mode) {
+      hideNotice("authNotice");
+      document.getElementById("tabSignInBtn").classList.toggle("active", mode === "signin");
+      document.getElementById("tabCreateBtn").classList.toggle("active", mode === "create");
+      document.getElementById("tabForgotBtn").classList.toggle("active", mode === "forgot");
+
+      document.getElementById("signInForm").style.display = mode === "signin" ? "block" : "none";
+      document.getElementById("createProfileForm").style.display = mode === "create" ? "block" : "none";
+      document.getElementById("forgotPasswordForm").style.display = mode === "forgot" ? "block" : "none";
+    }
+
+    function togglePasswordVisibility(inputId, btnId) {
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Show";
+      }
+    }
+
+    document.getElementById("signInForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("authNotice");
+      const u = document.getElementById("loginUsername").value.trim();
+      const p = document.getElementById("loginPassword").value;
+
+      if (u === state.credentials.username && p === state.credentials.password) {
+        enterBankingApp();
+      } else {
+        showNotice("authNotice", "Invalid username or password. Please verify your credentials.", "err");
+      }
+    });
+
+    document.getElementById("createProfileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById("newProfileName").value.trim();
+      const username = document.getElementById("newProfileUser").value.trim();
+      const pass = document.getElementById("newProfilePass").value;
+
+      if (!fullName || !username || pass.length < 6) {
+        showNotice("authNotice", "Please complete all fields (password at least 6 characters).", "err");
+        return;
+      }
+
+      state.profile.name = fullName;
+      state.credentials.username = username;
+      state.credentials.password = pass;
+      saveState();
+      syncAllUI();
+      enterBankingApp();
+    });
+
+    document.getElementById("forgotPasswordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const userOrEmail = document.getElementById("resetUserInput").value.trim();
+      const newPass = document.getElementById("resetNewPass").value;
+
+      if (!userOrEmail || newPass.length < 6) {
+        showNotice("authNotice", "Enter a valid account identifier and a new password (min 6 chars).", "err");
+        return;
+      }
+
+      state.credentials.password = newPass;
+      document.getElementById("loginPassword").value = newPass;
+      saveState();
+      switchAuthMode("signin");
+      showNotice("authNotice", "Password updated. You can now sign in with your new password.", "ok");
+    });
+
+    function enterBankingApp() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("bankingApp").classList.add("active");
+      syncAllUI();
+    }
+
+    function logoutToLogin() {
+      document.getElementById("bankingApp").classList.remove("active");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      switchAuthMode("signin");
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    const sectionTitles = {
+      dashboard: ["Banking Dashboard", "All-digital U.S. banking • Personal account overview"],
+      manage: ["Account Balance & Funds", "Add money, withdraw money, and adjust balances"],
+      "local-transfer": ["Local Money Transfer", "Domestic U.S. transfer with confirmation & receipt"],
+      "intl-transfer": ["International Wire Transfer", "Select recipient country and authorize with 4-digit PIN"],
+      receive: ["Receive Money", "Record incoming funds with sender country selection"],
+      loans: ["Loan Requests", "Submit and track loan applications"],
+      activity: ["Transaction History & Activity", "Review account activity and open transaction receipts"],
+      profile: ["Customer Profile & PIN Security", "Manage profile details, photo, and 4-digit PIN"],
+      support: ["Customer Support", "Message the Nexis supporting team & review history"]
+    };
+
+    function openSection(secId) {
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.section === secId);
+      });
+      document.querySelectorAll(".section-view").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `sec-${secId}`);
+      });
+      const meta = sectionTitles[secId] || ["Nexis Bank", "All-Digital U.S. Banking"];
+      document.getElementById("topbarTitle").textContent = meta[0];
+      document.getElementById("topbarSubtitle").textContent = meta[1];
+    }
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => openSection(btn.dataset.section));
+    });
+
+    /* ==================== COUNTRY DROPDOWNS ==================== */
+    function populateCountrySelects() {
+      const intlSel = document.getElementById("intlCountry");
+      const recvSel = document.getElementById("recvSenderCountry");
+
+      const optionsHtml = COUNTRIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      intlSel.innerHTML = `<option value="">Select destination country...</option>` + optionsHtml;
+      recvSel.innerHTML = `<option value="">Select sender country...</option>` + optionsHtml;
+    }
+
+    /* ==================== RENDERING ==================== */
+    function renderAvatarsAndProfile() {
+      const imgHtml = `<img src="${esc(state.profile.avatar || DEFAULT_AVATAR_SVG)}" alt="${esc(state.profile.name)}" />`;
+      document.getElementById("sidebarAvatar").innerHTML = imgHtml;
+      document.getElementById("dashAvatar").innerHTML = imgHtml;
+      document.getElementById("profilePageAvatar").innerHTML = imgHtml;
+
+      document.getElementById("sidebarOwnerName").textContent = state.profile.name;
+      document.getElementById("dashHolderName").textContent = state.profile.name;
+      document.getElementById("dashProfileTitle").textContent = state.profile.name;
+      document.getElementById("displayProfileName").textContent = state.profile.name;
+      document.getElementById("topbarSubtitle").textContent = `All-digital U.S. banking • ${state.profile.name}`;
+
+      document.getElementById("profFullName").value = state.profile.name;
+      document.getElementById("profEmail").value = state.profile.email;
+      document.getElementById("profPhone").value = state.profile.phone;
+      document.getElementById("profAddress").value = state.profile.address;
+      document.getElementById("loanApplicantName").value = state.profile.name;
+      document.getElementById("loanEmail").value = state.profile.email;
+    }
+
+    function renderBalances() {
+      document.getElementById("dashMainBalance").textContent = fmtUSD(state.balances.checking);
+      document.getElementById("dashReserveBalance").textContent = fmtUSD(state.balances.reserve);
+      document.getElementById("mgmtCheckingVal").textContent = fmtUSD(state.balances.checking);
+      document.getElementById("mgmtReserveVal").textContent = fmtUSD(state.balances.reserve);
+    }
+
+    function renderTransactions() {
+      const recentTbody = document.getElementById("dashRecentTbody");
+      const allTbody = document.getElementById("allActivityTbody");
+
+      recentTbody.innerHTML = state.transactions.slice(0, 5).map((tx) => `
+        <tr>
+          <td>${esc(tx.date)} <span style="color:var(--muted);font-size:0.76rem;">${esc(tx.time)}</span></td>
+          <td><strong>${esc(tx.id)}</strong></td>
+          <td>${esc(tx.counterparty)}<br><span style="font-size:0.77rem;color:var(--muted);">${esc(tx.description)}</span></td>
+          <td><span class="tag">${esc(tx.type)}</span></td>
+          <td class="${tx.direction === "in" ? "pos" : "neg"}">
+            ${tx.direction === "in" ? "+" : "-"}${fmtUSD(tx.amount)}
+          </td>
+          <td><button type="button" class="btn btn-silver btn-sm" onclick="viewReceiptById('${esc(tx.id)}')">Receipt</button></td>
+        </tr>
+      `).join("");
+
+      const filtered = activeActivityFilter === "ALL"
+        ? state.transactions
+        : state.transactions.filter((tx) => tx.type === activeActivityFilter);
+
+      if (!filtered.length) {
+        allTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No transactions match this filter.</td></tr>`;
+        return;
+      }
+
+      allTbody.innerHTML = filtered.map((tx) => `
+        <tr>
+          <td><strong>${esc(tx.id)}</strong></td>
+          <td>${esc(tx.date)} ${esc(tx.time)}</td>
+          <td><strong>${esc(tx.counterparty)}</strong><br><span style="font-size:0.77rem;color:var(--muted);">${esc(tx.description)}</span></td>
+          <td><span class="tag">${esc(tx.type)}</span></td>
+          <td><span style="color:var(--success);font-weight:700;font-size:0.78rem;">${esc(tx.status)}</span></td>
+          <td class="${tx.direction === "in" ? "pos" : "neg"}">
+            ${tx.direction === "in" ? "+" : "-"}${fmtUSD(tx.amount)} (${esc(tx.currency || "USD")})
+          </td>
+          <td><button type="button" class="btn btn-silver btn-sm" onclick="viewReceiptById('${esc(tx.id)}')">View Receipt</button></td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll("#activityFilters .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#activityFilters .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeActivityFilter = btn.dataset.filter;
+        renderTransactions();
+      });
+    });
+
+    function renderLoans() {
+      const box = document.getElementById("loanRequestsList");
+      if (!state.loans.length) {
+        box.innerHTML = `<p style="font-size:0.85rem;color:var(--muted);">No loan requests submitted yet.</p>`;
+        return;
+      }
+      box.innerHTML = state.loans.map((ln) => `
+        <div class="ticket-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${esc(ln.id)} — ${fmtUSD(ln.amount)}</strong>
+            <span class="tag" style="background:var(--gold-tint);color:var(--navy);">${esc(ln.status)}</span>
+          </div>
+          <div style="font-size:0.84rem;margin-top:4px;"><strong>Purpose:</strong> ${esc(ln.purpose)}</div>
+          <div style="font-size:0.79rem;color:var(--muted);">Applicant: ${esc(ln.applicant)} • Date: ${esc(ln.date)}</div>
+          ${ln.notes ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">${esc(ln.notes)}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderSupportThreads() {
+      const container = document.getElementById("supportThreadsList");
+      if (!state.supportThreads.length) {
+        container.innerHTML = `<p style="font-size:0.85rem;color:var(--muted);">No support messages yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.supportThreads.map((th) => `
+        <div class="ticket-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong>${esc(th.subject)}</strong>
+              <div style="font-size:0.76rem;color:var(--muted);">Ref: ${esc(th.id)} • ${esc(th.createdAt)}</div>
+            </div>
+            <span class="tag">${esc(th.category)}</span>
+          </div>
+
+          ${th.messages.map((m) => `
+            <div class="msg-bubble ${m.role === "agent" ? "msg-agent" : "msg-customer"}">
+              <div style="font-size:0.74rem;font-weight:700;margin-bottom:2px;">${esc(m.sender)} <span style="font-weight:400;opacity:0.75;">• ${esc(m.time)}</span></div>
+              <div>${esc(m.text)}</div>
+            </div>
+          `).join("")}
+
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <input type="text" id="replyInput-${esc(th.id)}" placeholder="Write a reply..." style="padding:7px 10px;font-size:0.83rem;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="addSupportReply('${esc(th.id)}')">Reply</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function syncAllUI() {
+      renderAvatarsAndProfile();
+      renderBalances();
+      renderTransactions();
+      renderLoans();
+      renderSupportThreads();
+    }
+
+    /* ==================== RECEIPTS ==================== */
+    function viewReceiptById(txId) {
+      const tx = state.transactions.find((item) => item.id === txId);
+      if (!tx) return;
+
+      openSection("activity");
+      document.getElementById("receiptBody").innerHTML = `
+        <div class="receipt-line"><span>Transaction Reference</span><strong>${esc(tx.id)}</strong></div>
+        <div class="receipt-line"><span>Transaction Date</span><span>${esc(tx.date)}</span></div>
+        <div class="receipt-line"><span>Transaction Time</span><span>${esc(tx.time)}</span></div>
+        <div class="receipt-line"><span>Transaction Type</span><span>${esc(tx.type)}</span></div>
+        <div class="receipt-line"><span>Sender Information</span><span>${esc(tx.sender)}</span></div>
+        <div class="receipt-line"><span>Recipient Information</span><strong>${esc(tx.recipient)}</strong></div>
+        <div class="receipt-line"><span>Recipient / Origin Country</span><span>${esc(tx.country || "United States")}</span></div>
+        <div class="receipt-line"><span>Bank / Account Details</span><span>${esc(tx.bankName || "Nexis Bank")} • ${esc(tx.accountOrIban || "N/A")}</span></div>
+        <div class="receipt-line"><span>SWIFT / BIC</span><span>${esc(tx.swift || "N/A")}</span></div>
+        <div class="receipt-line"><span>Amount</span><strong class="${tx.direction === "in" ? "pos" : "neg"}">${tx.direction === "in" ? "+" : "-"}${fmtUSD(tx.amount)}</strong></div>
+        <div class="receipt-line"><span>Currency</span><span>${esc(tx.currency || "USD")}</span></div>
+        <div class="receipt-line"><span>Transaction Status</span><strong style="color:var(--success);">${esc(tx.status)}</strong></div>
+        <div class="receipt-line"><span>Description</span><span>${esc(tx.description)}</span></div>
+      `;
+
+      const box = document.getElementById("receiptBox");
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideReceipt() {
+      document.getElementById("receiptBox").classList.remove("show");
+    }
+
+    /* ==================== LOADING -> CONFIRMATION -> RECEIPT FLOW ==================== */
+    function executeTransferWithSequence(txRecord, applyBalanceChange, loadingText) {
+      const overlay = document.getElementById("processingOverlay");
+      document.getElementById("processingLabel").textContent = loadingText;
+      overlay.classList.add("show");
+
+      setTimeout(() => {
+        applyBalanceChange();
+        state.transactions.unshift(txRecord);
+        pendingReceiptTxId = txRecord.id;
+        saveState();
+        syncAllUI();
+
+        overlay.classList.remove("show");
+        openConfirmationModal(txRecord);
+      }, 1750);
+    }
+
+    function openConfirmationModal(tx) {
+      document.getElementById("confirmAmountDisplay").textContent = fmtUSD(tx.amount);
+      document.getElementById("confirmSummaryText").textContent =
+        `${tx.type} involving ${tx.counterparty} has been confirmed.`;
+
+      document.getElementById("confirmDetailsBox").innerHTML = `
+        <div><span>Reference</span><strong>${esc(tx.id)}</strong></div>
+        <div><span>Recipient / Party</span><strong>${esc(tx.counterparty)}</strong></div>
+        <div><span>Country</span><span>${esc(tx.country)}</span></div>
+        <div><span>Date &amp; Time</span><span>${esc(tx.date)} • ${esc(tx.time)}</span></div>
+        <div><span>Status</span><strong style="color:var(--success);">${esc(tx.status)}</strong></div>
+      `;
+
+      document.getElementById("confirmationModal").classList.add("show");
+    }
+
+    function closeConfirmationModal() {
+      document.getElementById("confirmationModal").classList.remove("show");
+    }
+
+    document.getElementById("openReceiptFromConfirmBtn").addEventListener("click", () => {
+      const id = pendingReceiptTxId;
+      closeConfirmationModal();
+      if (id) {
+        viewReceiptById(id);
+      }
+    });
+
+    document.getElementById("closeConfirmBtn").addEventListener("click", () => {
+      closeConfirmationModal();
+      openSection("dashboard");
+    });
+
+    function stampNow() {
+      const now = new Date();
+      return {
+        date: now.toISOString().slice(0, 10),
+        time: now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
+      };
+    }
+
+    function makeRef() {
+      return "NX-" + Math.floor(100000 + Math.random() * 900000);
+    }
+
+    /* ==================== BALANCE MANAGEMENT ==================== */
+    document.getElementById("addMoneyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("addMoneyNotice");
+      const acctKey = document.getElementById("addTargetAcct").value;
+      const amount = parseFloat(document.getElementById("addAmount").value);
+      const src = document.getElementById("addSource").value.trim() || "Account Deposit";
+
+      if (isNaN(amount) || amount <= 0) {
+        showNotice("addMoneyNotice", "Please enter a valid deposit amount.", "err");
+        return;
+      }
+
+      const stamp = stampNow();
+      state.balances[acctKey] = Number((state.balances[acctKey] + amount).toFixed(2));
+      state.transactions.unshift({
+        id: makeRef(),
+        date: stamp.date,
+        time: stamp.time,
+        type: "Deposit",
+        counterparty: src,
+        sender: src,
+        recipient: `${state.profile.name} (${acctKey === "checking" ? "NX-8841-7492" : "Reserve"})`,
+        country: "United States",
+        bankName: "Nexis Bank",
+        accountOrIban: acctKey === "checking" ? "NX-8841-7492" : "NX-3190-RES",
+        swift: "NXUSUS33",
+        currency: "USD",
+        amount,
+        direction: "in",
+        status: "Completed",
+        description: src
+      });
+      saveState();
+      syncAllUI();
+      e.target.reset();
+      showNotice("addMoneyNotice", `Added ${fmtUSD(amount)} and recorded in activity.`, "ok");
+    });
+
+    document.getElementById("withdrawForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("withdrawNotice");
+      const acctKey = document.getElementById("withdrawSourceAcct").value;
+      const amount = parseFloat(document.getElementById("withdrawAmount").value);
+      const note = document.getElementById("withdrawNote").value.trim() || "Account Withdrawal";
+
+      if (isNaN(amount) || amount <= 0) {
+        showNotice("withdrawNotice", "Please enter a valid withdrawal amount.", "err");
+        return;
+      }
+      if (amount > state.balances[acctKey]) {
+        showNotice("withdrawNotice", "Insufficient funds in the selected account.", "err");
+        return;
+      }
+
+      const stamp = stampNow();
+      state.balances[acctKey] = Number((state.balances[acctKey] - amount).toFixed(2));
+      state.transactions.unshift({
+        id: makeRef(),
+        date: stamp.date,
+        time: stamp.time,
+        type: "Withdrawal",
+        counterparty: note,
+        sender: `${state.profile.name} (${acctKey === "checking" ? "NX-8841-7492" : "Reserve"})`,
+        recipient: "Withdrawal Settlement",
+        country: "United States",
+        bankName: "Nexis Bank",
+        accountOrIban: acctKey === "checking" ? "NX-8841-7492" : "NX-3190-RES",
+        swift: "NXUSUS33",
+        currency: "USD",
+        amount,
+        direction: "out",
+        status: "Completed",
+        description: note
+      });
+      saveState();
+      syncAllUI();
+      e.target.reset();
+      showNotice("withdrawNotice", `Withdrew ${fmtUSD(amount)} and updated your balance.`, "ok");
+    });
+
+    document.getElementById("adjustBalanceForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("adjustNotice");
+      const acctKey = document.getElementById("adjustAcct").value;
+      const newVal = parseFloat(document.getElementById("adjustExactVal").value);
+      const reason = document.getElementById("adjustReason").value.trim() || "Manual balance adjustment";
+
+      if (isNaN(newVal) || newVal < 0) {
+        showNotice("adjustNotice", "Please enter a non-negative balance.", "err");
+        return;
+      }
+
+      const prev = state.balances[acctKey];
+      const diff = Number((newVal - prev).toFixed(2));
+      const stamp = stampNow();
+      state.balances[acctKey] = Number(newVal.toFixed(2));
+
+      state.transactions.unshift({
+        id: makeRef(),
+        date: stamp.date,
+        time: stamp.time,
+        type: "Balance Adjustment",
+        counterparty: reason,
+        sender: "Nexis Account Controls",
+        recipient: `${state.profile.name} (${acctKey === "checking" ? "NX-8841-7492" : "Reserve"})`,
+        country: "United States",
+        bankName: "Nexis Bank",
+        accountOrIban: acctKey === "checking" ? "NX-8841-7492" : "NX-3190-RES",
+        swift: "NXUSUS33",
+        currency: "USD",
+        amount: Math.abs(diff),
+        direction: diff >= 0 ? "in" : "out",
+        status: "Completed",
+        description: `${reason} (New Balance: ${fmtUSD(newVal)})`
+      });
+
+      saveState();
+      syncAllUI();
+      e.target.reset();
+      showNotice("adjustNotice", `Balance updated to ${fmtUSD(newVal)}.`, "ok");
+    });
+
+    /* ==================== LOCAL TRANSFER ==================== */
+    document.getElementById("localTransferForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("localNotice");
+
+      const recipientName = document.getElementById("localRecipientName").value.trim();
+      const recipientAcct = document.getElementById("localRecipientAcct").value.trim();
+      const amount = parseFloat(document.getElementById("localAmount").value);
+      const fromAcct = document.getElementById("localFromAcct").value;
+      const desc = document.getElementById("localDesc").value.trim();
+
+      if (!recipientName || !recipientAcct || isNaN(amount) || amount <= 0 || !desc) {
+        showNotice("localNotice", "Please fill out all required local transfer fields.", "err");
+        return;
+      }
+      if (amount > state.balances[fromAcct]) {
+        showNotice("localNotice", "Insufficient balance for this local transfer.", "err");
+        return;
+      }
+
+      const stamp = stampNow();
+      const tx = {
+        id: makeRef(),
+        date: stamp.date,
+        time: stamp.time,
+        type: "Local Transfer",
+        counterparty: recipientName,
+        sender: `${state.profile.name} (${fromAcct === "checking" ? "NX-8841-7492" : "Reserve"})`,
+        recipient: recipientName,
+        country: "United States",
+        bankName: "U.S. Domestic Clearing",
+        accountOrIban: recipientAcct,
+        swift: "N/A",
+        currency: "USD",
+        amount,
+        direction: "out",
+        status: "Completed",
+        description: desc
+      };
+
+      e.target.reset();
+      executeTransferWithSequence(
+        tx,
+        () => {
+          state.balances[fromAcct] = Number((state.balances[fromAcct] - amount).toFixed(2));
+        },
+        "Authorizing local transfer and updating your account balance..."
+      );
+    });
+
+    /* ==================== INTERNATIONAL TRANSFER (WITH 4-DIGIT PIN) ==================== */
+    document.getElementById("intlTransferForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("intlNotice");
+
+      const recipientName = document.getElementById("intlRecipientName").value.trim();
+      const country = document.getElementById("intlCountry").value;
+      const bankName = document.getElementById("intlBankName").value.trim();
+      const accountOrIban = document.getElementById("intlAccountIban").value.trim();
+      const swift = document.getElementById("intlSwift").value.trim().toUpperCase();
+      const currency = document.getElementById("intlCurrency").value;
+      const amount = parseFloat(document.getElementById("intlAmount").value);
+      const pinEntered = document.getElementById("intlPin").value.trim();
+      const desc = document.getElementById("intlDesc").value.trim();
+
+      if (!/^\d{4}$/.test(pinEntered)) {
+        showNotice("intlNotice", "Please enter a valid 4-digit numeric PIN.", "err");
+        return;
+      }
+
+      if (pinEntered !== state.pin) {
+        showNotice("intlNotice", "Incorrect 4-digit PIN. International transfer cannot proceed until the correct PIN is entered.", "err");
+        return;
+      }
+
+      if (!recipientName || !country || !bankName || !accountOrIban || isNaN(amount) || amount <= 0 || !desc) {
+        showNotice("intlNotice", "Please complete all required international transfer fields.", "err");
+        return;
+      }
+
+      if (amount > state.balances.checking) {
+        showNotice("intlNotice", "Insufficient funds in Primary Checking for this international wire.", "err");
+        return;
+      }
+
+      const stamp = stampNow();
+      const tx = {
+        id: makeRef(),
+        date: stamp.date,
+        time: stamp.time,
+        type: "International Transfer",
+        counterparty: recipientName,
+        sender: `${state.profile.name} (NX-8841-7492)`,
+        recipient: recipientName,
+        country,
+        bankName,
+        accountOrIban,
+        swift: swift || "N/A",
+        currency,
+        amount,
+        direction: "out",
+        status: "Completed",
+        description: desc
+      };
+
+      e.target.reset();
+      executeTransferWithSequence(
+        tx,
+        () => {
+          state.balances.checking = Number((state.balances.checking - amount).toFixed(2));
+        },
+        "Verifying 4-digit PIN and processing international wire transfer..."
+      );
+    });
+
+    /* ==================== RECEIVE MONEY ==================== */
+    document.getElementById("receiveMoneyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("receiveNotice");
+
+      const senderName = document.getElementById("recvSenderName").value.trim();
+      const senderCountry = document.getElementById("recvSenderCountry").value;
+      const amount = parseFloat(document.getElementById("recvAmount").value);
+      const currency = document.getElementById("recvCurrency").value;
+      const paymentInfo = document.getElementById("recvPaymentInfo").value.trim();
+
+      if (!senderName || !senderCountry || isNaN(amount) || amount <= 0 || !paymentInfo) {
+        showNotice("receiveNotice", "Please complete all receive-money fields.", "err");
+        return;
+      }
+
+      const stamp = stampNow();
+      const tx = {
+        id: makeRef(),
+        date: stamp.date,
+        time: stamp.time,
+        type: "Receive Money",
+        counterparty: senderName,
+        sender: `${senderName} (${senderCountry})`,
+        recipient: `${state.profile.name} (NX-8841-7492)`,
+        country: senderCountry,
+        bankName: "Nexis Incoming Settlement",
+        accountOrIban: "NX-8841-7492",
+        swift: "NXUSUS33",
+        currency,
+        amount,
+        direction: "in",
+        status: "Completed",
+        description: paymentInfo
+      };
+
+      e.target.reset();
+      executeTransferWithSequence(
+        tx,
+        () => {
+          state.balances.checking = Number((state.balances.checking + amount).toFixed(2));
+        },
+        "Recording incoming transfer and crediting your Nexis Bank balance..."
+      );
+    });
+
+    /* ==================== LOAN REQUESTS ==================== */
+    document.getElementById("loanRequestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("loanNotice");
+
+      const applicant = document.getElementById("loanApplicantName").value.trim();
+      const email = document.getElementById("loanEmail").value.trim();
+      const amount = parseFloat(document.getElementById("loanAmount").value);
+      const purpose = document.getElementById("loanPurpose").value;
+      const notes = document.getElementById("loanNotes").value.trim();
+
+      if (!applicant || !email || isNaN(amount) || amount <= 0) {
+        showNotice("loanNotice", "Please provide valid loan request details.", "err");
+        return;
+      }
+
+      const stamp = stampNow();
+      const loanRecord = {
+        id: "LN-" + Math.floor(1000 + Math.random() * 9000),
+        date: stamp.date,
+        applicant,
+        email,
+        amount,
+        purpose,
+        notes,
+        status: "Submitted"
+      };
+
+      state.loans.unshift(loanRecord);
+      saveState();
+      renderLoans();
+      document.getElementById("loanNotes").value = "";
+      document.getElementById("loanAmount").value = "";
+      showNotice("loanNotice", `Loan request ${loanRecord.id} for ${fmtUSD(amount)} has been submitted.`, "ok");
+    });
+
+    /* ==================== PROFILE & PIN MANAGEMENT ==================== */
+    document.getElementById("photoUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.profile.avatar = ev.target.result;
+        saveState();
+        renderAvatarsAndProfile();
+        showNotice("profileNotice", "Profile photograph updated.", "ok");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("profileDetailsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.profile.name = document.getElementById("profFullName").value.trim() || "Raymond John";
+      state.profile.email = document.getElementById("profEmail").value.trim();
+      state.profile.phone = document.getElementById("profPhone").value.trim();
+      state.profile.address = document.getElementById("profAddress").value.trim();
+      saveState();
+      syncAllUI();
+      showNotice("profileNotice", "Profile details saved.", "ok");
+    });
+
+    document.getElementById("pinManageForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice("pinManageNotice");
+      const currentPin = document.getElementById("currentPinVerify").value.trim();
+      const newPin = document.getElementById("newSecretPin").value.trim();
+      const confirmPin = document.getElementById("confirmSecretPin").value.trim();
+
+      if (currentPin !== state.pin) {
+        showNotice("pinManageNotice", "Current 4-digit PIN is incorrect.", "err");
+        return;
+      }
+      if (!/^\d{4}$/.test(newPin)) {
+        showNotice("pinManageNotice", "New PIN must be exactly 4 digits.", "err");
+        return;
+      }
+      if (newPin !== confirmPin) {
+        showNotice("pinManageNotice", "New PIN and confirmation PIN do not match.", "err");
+        return;
+      }
+
+      state.pin = newPin;
+      saveState();
+      e.target.reset();
+      showNotice("pinManageNotice", "4-digit secret transaction PIN updated.", "ok");
+    });
+
+    function restoreDefaultPin() {
+      state.pin = "5577";
+      saveState();
+      showNotice("pinManageNotice", "4-digit PIN reset to 5577.", "info");
+    }
+
+    /* ==================== CUSTOMER SUPPORT & EMAIL DISPATCH ==================== */
+    document.getElementById("supportTicketForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideNotice("supportNotice");
+
+      const category = document.getElementById("supportCategory").value;
+      const subject = document.getElementById("supportSubject").value.trim();
+      const messageBody = document.getElementById("supportMsgBody").value.trim();
+      const sendEmailCopy = document.getElementById("forwardEmailCheckbox").checked;
+
+      if (!subject || !messageBody) {
+        showNotice("supportNotice", "Please enter a subject and message.", "err");
+        return;
+      }
+
+      const stamp = stampNow();
+      const fullTime = `${stamp.date} ${stamp.time}`;
+      const ticketId = "SUP-" + Math.floor(1000 + Math.random() * 9000);
+
+      const newThread = {
+        id: ticketId,
+        category,
+        subject,
+        createdAt: fullTime,
+        messages: [
+          {
+            sender: state.profile.name,
+            role: "customer",
+            time: fullTime,
+            text: messageBody
+          }
+        ]
+      };
+
+      state.supportThreads.unshift(newThread);
+      saveState();
+      renderSupportThreads();
+
+      if (sendEmailCopy) {
+        try {
+          const formData = new FormData();
+          formData.append("name", state.profile.name);
+          formData.append("email", state.profile.email);
+          formData.append("category", category);
+          formData.append("subject", `[Nexis Bank ${ticketId}] ${subject}`);
+          formData.append("message", messageBody);
+          formData.append("_captcha", "false");
+
+          await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SUPPORT_INBOX)}`, {
+            method: "POST",
+            body: formData
+          });
+        } catch (_) {}
+      }
+
+      document.getElementById("supportSubject").value = "";
+      document.getElementById("supportMsgBody").value = "";
+      showNotice(
+        "supportNotice",
+        `Message saved in history (${ticketId}) and addressed to ${SUPPORT_INBOX}.`,
+        "ok"
+      );
+    });
+
+    function addSupportReply(threadId) {
+      const inputEl = document.getElementById(`replyInput-${threadId}`);
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const thread = state.supportThreads.find((t) => t.id === threadId);
+      if (!thread) return;
+
+      const stamp = stampNow();
+      thread.messages.push({
+        sender: state.profile.name,
+        role: "customer",
+        time: `${stamp.date} ${stamp.time}`,
+        text
+      });
+
+      saveState();
+      renderSupportThreads();
+    }
+
+    populateCountrySelects();
+    syncAllUI();
+  </script>
+</body>
+</html>
