@@ -885,13 +885,13 @@
         <form id="signInForm">
           <div class="form-group">
             <label for="loginUsername">Username</label>
-            <input type="text" id="loginUsername" value="raymond.john" required />
+            <input type="text" id="loginUsername" placeholder="Enter username" required />
           </div>
 
           <div class="form-group">
             <label for="loginPassword">Password</label>
             <div class="password-wrap">
-              <input type="password" id="loginPassword" value="Nexis2026!" required />
+              <input type="password" id="loginPassword" placeholder="Enter password" required />
               <button type="button" class="toggle-pass-btn" id="toggleLoginPass" onclick="togglePasswordVisibility('loginPassword', 'toggleLoginPass')">Show</button>
             </div>
           </div>
@@ -1266,6 +1266,7 @@
                     <option value="JPY">JPY — Japanese Yen</option>
                     <option value="CHF">CHF — Swiss Franc</option>
                     <option value="NGN">NGN — Nigerian Naira</option>
+                    <option value="CNY">CNY — Chinese Yuan</option>
                   </select>
                 </div>
               </div>
@@ -1336,6 +1337,7 @@
                     <option value="GBP">GBP — British Pound</option>
                     <option value="CAD">CAD — Canadian Dollar</option>
                     <option value="AUD">AUD — Australian Dollar</option>
+                    <option value="CNY">CNY — Chinese Yuan</option>
                   </select>
                 </div>
               </div>
@@ -1642,7 +1644,7 @@
       "Spain", "Italy", "Portugal", "Belgium", "Austria", "Finland", "New Zealand",
       "Singapore", "United Arab Emirates", "Saudi Arabia", "Qatar", "India", "Brazil",
       "Mexico", "Argentina", "Chile", "Colombia", "South Africa", "Nigeria", "Kenya",
-      "Ghana", "Egypt", "Morocco", "South Korea", "Hong Kong", "Malaysia", "Thailand"
+      "Ghana", "Egypt", "Morocco", "South Korea", "Hong Kong", "Malaysia", "Thailand", "China"
     ];
 
     const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
